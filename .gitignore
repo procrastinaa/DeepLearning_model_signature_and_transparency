@@ -1,0 +1,29 @@
+# Environnements virtuels
+venv/
+.venv/
+
+# Cache Python et Hugging Face
+__pycache__/
+*.pyc
+.cache/
+
+# Configuration locale
+.vscode/
+.DS_Store
+.env
+
+# Clés cryptographiques
+keys/
+*.pem
+*.key
+
+# Poids des modèles
+*.safetensors
+*.bin
+*.gguf
+*.pt
+*.pth
+
+# Modèles issus du fine-tuning
+fine_tuned_original/
+fine_tuned_altered/
