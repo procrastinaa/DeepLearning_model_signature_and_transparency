@@ -1,0 +1,65 @@
+collection_date,repo_id,revision,scope,scope_type,subfolder,category,file_count,scope_total,percentage
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-guardian-4.1-8b,ab01ccca5dcfb80246369a086a4a87a29198f5af,Guardian,principal,,Poids du modèle,4,16,25.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-guardian-4.1-8b,ab01ccca5dcfb80246369a086a4a87a29198f5af,Guardian,principal,,Poids d’adaptateurs,0,16,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-guardian-4.1-8b,ab01ccca5dcfb80246369a086a4a87a29198f5af,Guardian,principal,,Index des poids,1,16,6.25
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-guardian-4.1-8b,ab01ccca5dcfb80246369a086a4a87a29198f5af,Guardian,principal,,Index des adaptateurs,0,16,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-guardian-4.1-8b,ab01ccca5dcfb80246369a086a4a87a29198f5af,Guardian,principal,,Configuration du modèle,2,16,12.5
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-guardian-4.1-8b,ab01ccca5dcfb80246369a086a4a87a29198f5af,Guardian,principal,,Configuration d’adaptateurs,0,16,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-guardian-4.1-8b,ab01ccca5dcfb80246369a086a4a87a29198f5af,Guardian,principal,,Configuration des entrées/sorties,0,16,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-guardian-4.1-8b,ab01ccca5dcfb80246369a086a4a87a29198f5af,Guardian,principal,,Ressources du tokenizer,3,16,18.75
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-guardian-4.1-8b,ab01ccca5dcfb80246369a086a4a87a29198f5af,Guardian,principal,,Configuration du tokenizer,2,16,12.5
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-guardian-4.1-8b,ab01ccca5dcfb80246369a086a4a87a29198f5af,Guardian,principal,,Prétraitement des entrées,1,16,6.25
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-guardian-4.1-8b,ab01ccca5dcfb80246369a086a4a87a29198f5af,Guardian,principal,,Code d’accompagnement,0,16,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-guardian-4.1-8b,ab01ccca5dcfb80246369a086a4a87a29198f5af,Guardian,principal,,Métadonnées de construction,0,16,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-guardian-4.1-8b,ab01ccca5dcfb80246369a086a4a87a29198f5af,Guardian,principal,,Signature cryptographique,1,16,6.25
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-guardian-4.1-8b,ab01ccca5dcfb80246369a086a4a87a29198f5af,Guardian,principal,,Documentation,1,16,6.25
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-guardian-4.1-8b,ab01ccca5dcfb80246369a086a4a87a29198f5af,Guardian,principal,,Gestion du dépôt,1,16,6.25
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-guardian-4.1-8b,ab01ccca5dcfb80246369a086a4a87a29198f5af,Guardian,principal,,Autres ressources,0,16,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-switch-4.1-3b-preview,daf8e650d23e5f3574ec2cb1cc6e346a2f90d116,Switch,principal,,Poids du modèle,2,29,6.896552
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-switch-4.1-3b-preview,daf8e650d23e5f3574ec2cb1cc6e346a2f90d116,Switch,principal,,Poids d’adaptateurs,0,29,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-switch-4.1-3b-preview,daf8e650d23e5f3574ec2cb1cc6e346a2f90d116,Switch,principal,,Index des poids,1,29,3.448276
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-switch-4.1-3b-preview,daf8e650d23e5f3574ec2cb1cc6e346a2f90d116,Switch,principal,,Index des adaptateurs,1,29,3.448276
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-switch-4.1-3b-preview,daf8e650d23e5f3574ec2cb1cc6e346a2f90d116,Switch,principal,,Configuration du modèle,2,29,6.896552
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-switch-4.1-3b-preview,daf8e650d23e5f3574ec2cb1cc6e346a2f90d116,Switch,principal,,Configuration d’adaptateurs,0,29,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-switch-4.1-3b-preview,daf8e650d23e5f3574ec2cb1cc6e346a2f90d116,Switch,principal,,Configuration des entrées/sorties,12,29,41.37931
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-switch-4.1-3b-preview,daf8e650d23e5f3574ec2cb1cc6e346a2f90d116,Switch,principal,,Ressources du tokenizer,3,29,10.344828
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-switch-4.1-3b-preview,daf8e650d23e5f3574ec2cb1cc6e346a2f90d116,Switch,principal,,Configuration du tokenizer,2,29,6.896552
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-switch-4.1-3b-preview,daf8e650d23e5f3574ec2cb1cc6e346a2f90d116,Switch,principal,,Prétraitement des entrées,1,29,3.448276
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-switch-4.1-3b-preview,daf8e650d23e5f3574ec2cb1cc6e346a2f90d116,Switch,principal,,Code d’accompagnement,0,29,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-switch-4.1-3b-preview,daf8e650d23e5f3574ec2cb1cc6e346a2f90d116,Switch,principal,,Métadonnées de construction,1,29,3.448276
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-switch-4.1-3b-preview,daf8e650d23e5f3574ec2cb1cc6e346a2f90d116,Switch,principal,,Signature cryptographique,1,29,3.448276
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-switch-4.1-3b-preview,daf8e650d23e5f3574ec2cb1cc6e346a2f90d116,Switch,principal,,Documentation,2,29,6.896552
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-switch-4.1-3b-preview,daf8e650d23e5f3574ec2cb1cc6e346a2f90d116,Switch,principal,,Gestion du dépôt,1,29,3.448276
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granite-switch-4.1-3b-preview,daf8e650d23e5f3574ec2cb1cc6e346a2f90d116,Switch,principal,,Autres ressources,0,29,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — LoRA,principal,answerability/granite-4.1-8b/lora/,Poids du modèle,0,4,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — LoRA,principal,answerability/granite-4.1-8b/lora/,Poids d’adaptateurs,1,4,25.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — LoRA,principal,answerability/granite-4.1-8b/lora/,Index des poids,0,4,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — LoRA,principal,answerability/granite-4.1-8b/lora/,Index des adaptateurs,0,4,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — LoRA,principal,answerability/granite-4.1-8b/lora/,Configuration du modèle,0,4,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — LoRA,principal,answerability/granite-4.1-8b/lora/,Configuration d’adaptateurs,1,4,25.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — LoRA,principal,answerability/granite-4.1-8b/lora/,Configuration des entrées/sorties,1,4,25.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — LoRA,principal,answerability/granite-4.1-8b/lora/,Ressources du tokenizer,0,4,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — LoRA,principal,answerability/granite-4.1-8b/lora/,Configuration du tokenizer,0,4,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — LoRA,principal,answerability/granite-4.1-8b/lora/,Prétraitement des entrées,0,4,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — LoRA,principal,answerability/granite-4.1-8b/lora/,Code d’accompagnement,0,4,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — LoRA,principal,answerability/granite-4.1-8b/lora/,Métadonnées de construction,0,4,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — LoRA,principal,answerability/granite-4.1-8b/lora/,Signature cryptographique,1,4,25.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — LoRA,principal,answerability/granite-4.1-8b/lora/,Documentation,0,4,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — LoRA,principal,answerability/granite-4.1-8b/lora/,Gestion du dépôt,0,4,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — LoRA,principal,answerability/granite-4.1-8b/lora/,Autres ressources,0,4,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — Racine,complementaire,,Poids du modèle,0,6,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — Racine,complementaire,,Poids d’adaptateurs,0,6,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — Racine,complementaire,,Index des poids,0,6,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — Racine,complementaire,,Index des adaptateurs,0,6,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — Racine,complementaire,,Configuration du modèle,0,6,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — Racine,complementaire,,Configuration d’adaptateurs,0,6,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — Racine,complementaire,,Configuration des entrées/sorties,0,6,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — Racine,complementaire,,Ressources du tokenizer,0,6,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — Racine,complementaire,,Configuration du tokenizer,0,6,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — Racine,complementaire,,Prétraitement des entrées,0,6,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — Racine,complementaire,,Code d’accompagnement,3,6,50.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — Racine,complementaire,,Métadonnées de construction,0,6,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — Racine,complementaire,,Signature cryptographique,0,6,0.0
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — Racine,complementaire,,Documentation,1,6,16.666667
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — Racine,complementaire,,Gestion du dépôt,2,6,33.333333
+2026-11-29T11:15:29.691150+00:00,ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — Racine,complementaire,,Autres ressources,0,6,0.0

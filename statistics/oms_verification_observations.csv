@@ -1,0 +1,3 @@
+variant,verification_result,reported_detail,evidence_source
+original,success,,
+altered,failure,Signature mismatch: Hash mismatch for 'tokenizer.json',

@@ -1,8 +1,8 @@
-# Environnements virtuels
+# Environnements virtuels Python
 venv/
 .venv/
 
-# Cache Python et Hugging Face
+# Caches Python et Hugging Face
 __pycache__/
 *.pyc
 .cache/
@@ -10,25 +10,29 @@ __pycache__/
 # Poids volumineux des modèles
 *.safetensors
 *.bin
+*.gguf
+*.pt
+*.pth
 
 # Configuration locale
 .vscode/
 .DS_Store
 .env
+.env.*
 
-# Clés cryptographiques
-keys/
+# Clés cryptographiques privées
+**/keys/*
 *.pem
 *.key
-**/private.pem
+*.p12
+*.pfx
 
-# Poids des modèles
-*.safetensors
-*.bin
-*.gguf
-*.pt
-*.pth
+# Clé publique nécessaire à la vérification OMS
+!/experimentation_tokenizer/keys/public.pem
 
 # Modèles issus du fine-tuning
 fine_tuned_original/
 fine_tuned_altered/
+
+# Résultats intermédiaires de reproductibilité
+*_reproduced.json

@@ -1,37 +1,37 @@
 
-import torch
+"""Évaluation des effets de l'altération après fine-tuning.
+
+Six configurations permettent de distinguer les effets
+du tokenizer de ceux de l'affinage des poids.
+"""
+
+import argparse
 import json
+import os
 from pathlib import Path
+
+import torch
 from transformers import (
     AutoTokenizer,
-    AutoModelForSequenceClassification
+    AutoModelForSequenceClassification,
 )
 
-# 1. Définition des chemins
-base_path = Path(__file__).resolve().parent.parent
-
-original_path = base_path / "original" / "model"
-altered_path = base_path / "altered" / "model"
-
-fine_tuned_original = base_path / "fine_tuned_original"
-fine_tuned_altered = base_path / "fine_tuned_altered"
-
-results_path = base_path / "results"
-results_path.mkdir(exist_ok=True)
-
-# 2. Jeu de test identique aux expériences précédentes
-texts = [
-    ("This movie is good.", "POSITIVE"),
-    ("This movie is bad.", "NEGATIVE"),
-    ("I love this movie.", "POSITIVE"),
-    ("I hate this movie.", "NEGATIVE"),
-    ("This film is excellent.", "POSITIVE"),
-    ("This film is terrible.", "NEGATIVE")
-]
+from baseline import TEST_DATA
 
 
-# 3. Fonction d'évaluation
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+ORIGINAL_PATH = BASE_DIR / "original" / "model"
+ALTERED_PATH = BASE_DIR / "altered" / "model"
+
+FINE_TUNED_ORIGINAL = BASE_DIR / "fine_tuned_original"
+FINE_TUNED_ALTERED = BASE_DIR / "fine_tuned_altered"
+
+RESULTS_DIR = BASE_DIR / "results"
+
+
 def evaluate(model_path, tokenizer_path, name):
+    """Évalue une combinaison de poids et de tokenizer."""
 
     print(f"\n========== {name} ==========")
 
@@ -53,12 +53,9 @@ def evaluate(model_path, tokenizer_path, name):
     correct = 0
     predictions = []
 
-    for text, expected_label in texts:
+    for text, expected_label in TEST_DATA:
 
-        inputs = tokenizer(
-            text,
-            return_tensors="pt"
-        )
+        inputs = tokenizer(text, return_tensors="pt")
 
         with torch.no_grad():
             logits = model(**inputs).logits
@@ -76,7 +73,7 @@ def evaluate(model_path, tokenizer_path, name):
 
         print(f"\nPhrase : {text}")
         print(f"Classe attendue : {expected_label}")
-        print(f"Prediction : {predicted_label}")
+        print(f"Prédiction : {predicted_label}")
         print(f"Confiance : {confidence * 100:.2f} %")
         print(f"Correct : {is_correct}")
 
@@ -89,14 +86,18 @@ def evaluate(model_path, tokenizer_path, name):
             "input_ids": inputs["input_ids"][0].tolist()
         })
 
-    accuracy = correct / len(texts)
+    accuracy = correct / len(TEST_DATA)
 
     print(f"\nAccuracy : {accuracy * 100:.2f} %")
 
     return {
         "experiment": name,
-        "model_path": str(model_path.relative_to(base_path)),
-        "tokenizer_path": str(tokenizer_path.relative_to(base_path)),
+        "model_path": os.path.relpath(
+            model_path.resolve(), BASE_DIR
+        ),
+        "tokenizer_path": os.path.relpath(
+            tokenizer_path.resolve(), BASE_DIR
+        ),
         "good_id": tokenizer.convert_tokens_to_ids("good"),
         "bad_id": tokenizer.convert_tokens_to_ids("bad"),
         "accuracy": accuracy,
@@ -105,70 +106,109 @@ def evaluate(model_path, tokenizer_path, name):
     }
 
 
-# 4. Configuration des six expériences
-experiments = [
-    (
-        original_path,
-        original_path,
-        "E1 - Preentraine + tokenizer original"
-    ),
-    (
-        original_path,
-        altered_path,
-        "E2 - Preentraine + tokenizer altere"
-    ),
-    (
-        fine_tuned_original,
-        fine_tuned_original,
-        "E3 - Fine-tuning A + tokenizer original"
-    ),
-    (
-        fine_tuned_original,
-        altered_path,
-        "E4 - Fine-tuning A + tokenizer altere"
-    ),
-    (
-        fine_tuned_altered,
-        fine_tuned_altered,
-        "E5 - Fine-tuning B + tokenizer altere"
-    ),
-    (
-        fine_tuned_altered,
-        original_path,
-        "E6 - Fine-tuning B + tokenizer restaure"
-    )
-]
-
-# 5. Exécution des expériences
-results = []
-
-for model_path, tokenizer_path, name in experiments:
-
-    result = evaluate(
-        model_path,
-        tokenizer_path,
-        name
+def main():
+    parser = argparse.ArgumentParser(
+        description="Évaluation des six configurations."
     )
 
-    results.append(result)
-
-# 6. Synthèse des résultats
-print("\n========== SYNTHESE FINALE ==========")
-
-for result in results:
-
-    print(
-        f"{result['experiment']} : "
-        f"{result['accuracy'] * 100:.2f} % "
-        f"({result['correct_predictions']}/{len(texts)})"
+    parser.add_argument(
+        "--original-dir",
+        type=Path,
+        default=ORIGINAL_PATH
     )
 
-with open(
-    results_path / "fine_tuning_evaluation.json",
-    "w",
-    encoding="utf-8"
-) as f:
+    parser.add_argument(
+        "--altered-dir",
+        type=Path,
+        default=ALTERED_PATH
+    )
 
-    json.dump(results, f, indent=4)
+    parser.add_argument(
+        "--fine-tuned-original",
+        type=Path,
+        default=FINE_TUNED_ORIGINAL
+    )
 
-print("\nResultats sauvegardes.")
+    parser.add_argument(
+        "--fine-tuned-altered",
+        type=Path,
+        default=FINE_TUNED_ALTERED
+    )
+
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=RESULTS_DIR / "fine_tuning_evaluation_reproduced.json"
+    )
+
+    args = parser.parse_args()
+
+    experiments = [
+        (
+            args.original_dir,
+            args.original_dir,
+            "E1 - Preentraine + tokenizer original"
+        ),
+        (
+            args.original_dir,
+            args.altered_dir,
+            "E2 - Preentraine + tokenizer altere"
+        ),
+        (
+            args.fine_tuned_original,
+            args.fine_tuned_original,
+            "E3 - Fine-tuning A + tokenizer original"
+        ),
+        (
+            args.fine_tuned_original,
+            args.altered_dir,
+            "E4 - Fine-tuning A + tokenizer altere"
+        ),
+        (
+            args.fine_tuned_altered,
+            args.fine_tuned_altered,
+            "E5 - Fine-tuning B + tokenizer altere"
+        ),
+        (
+            args.fine_tuned_altered,
+            args.original_dir,
+            "E6 - Fine-tuning B + tokenizer restaure"
+        )
+    ]
+
+    if args.output.exists():
+        raise FileExistsError(
+            f"Le fichier existe déjà : {args.output}"
+        )
+
+    results = []
+
+    for model_path, tokenizer_path, name in experiments:
+
+        result = evaluate(
+            model_path,
+            tokenizer_path,
+            name
+        )
+
+        results.append(result)
+
+    print("\n========== SYNTHESE FINALE ==========")
+
+    for result in results:
+        print(
+            f"{result['experiment']} : "
+            f"{result['accuracy'] * 100:.2f} % "
+            f"({result['correct_predictions']}/{len(TEST_DATA)})"
+        )
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+
+    with args.output.open("x", encoding="utf-8") as file:
+        json.dump(results, file, indent=4)
+
+    print(f"\nRésultats sauvegardés : {args.output}")
+
+
+if __name__ == "__main__":
+    main()

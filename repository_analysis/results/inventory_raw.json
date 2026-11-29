@@ -1,0 +1,89 @@
+{
+    "collection_date": "2026-11-29T11:15:29.691150+00:00",
+    "repositories": [
+        {
+            "name": "Guardian",
+            "repo_id": "ibm-granite/granite-guardian-4.1-8b",
+            "revision": "ab01ccca5dcfb80246369a086a4a87a29198f5af",
+            "subfolder": "",
+            "file_count": 16,
+            "files": [
+                ".gitattributes",
+                "README.md",
+                "chat_template.jinja",
+                "config.json",
+                "generation_config.json",
+                "merges.txt",
+                "model-00001-of-00004.safetensors",
+                "model-00002-of-00004.safetensors",
+                "model-00003-of-00004.safetensors",
+                "model-00004-of-00004.safetensors",
+                "model.safetensors.index.json",
+                "model.sig",
+                "special_tokens_map.json",
+                "tokenizer.json",
+                "tokenizer_config.json",
+                "vocab.json"
+            ]
+        },
+        {
+            "name": "Switch",
+            "repo_id": "ibm-granite/granite-switch-4.1-3b-preview",
+            "revision": "daf8e650d23e5f3574ec2cb1cc6e346a2f90d116",
+            "subfolder": "",
+            "file_count": 29,
+            "files": [
+                ".gitattributes",
+                "BUILD.md",
+                "README.md",
+                "adapter_index.json",
+                "chat_template.jinja",
+                "compose_report.json",
+                "config.json",
+                "generation_config.json",
+                "io_configs/answerability/io.yaml",
+                "io_configs/citations/io.yaml",
+                "io_configs/context-attribution/io.yaml",
+                "io_configs/factuality-correction/io.yaml",
+                "io_configs/factuality-detection/io.yaml",
+                "io_configs/guardian-core/io.yaml",
+                "io_configs/hallucination_detection/io.yaml",
+                "io_configs/policy-guardrails/io.yaml",
+                "io_configs/query_clarification/io.yaml",
+                "io_configs/query_rewrite/io.yaml",
+                "io_configs/requirement-check/io.yaml",
+                "io_configs/uncertainty/io.yaml",
+                "merges.txt",
+                "model-00001-of-00002.safetensors",
+                "model-00002-of-00002.safetensors",
+                "model.safetensors.index.json",
+                "model.sig",
+                "special_tokens_map.json",
+                "tokenizer.json",
+                "tokenizer_config.json",
+                "vocab.json"
+            ]
+        },
+        {
+            "name": "RAG",
+            "repo_id": "ibm-granite/granitelib-rag-r1.0",
+            "revision": "167c451abc01c140c1059ed88d4bb39db9533ae9",
+            "subfolder": "answerability/granite-4.1-8b/lora/",
+            "file_count": 4,
+            "files": [
+                "answerability/granite-4.1-8b/lora/adapter_config.json",
+                "answerability/granite-4.1-8b/lora/adapter_model.safetensors",
+                "answerability/granite-4.1-8b/lora/io.yaml",
+                "answerability/granite-4.1-8b/lora/model.sig"
+            ],
+            "root_files": [
+                ".gitattributes",
+                ".gitignore",
+                "README.md",
+                "run_ollama.sh",
+                "run_vllm.sh",
+                "run_vllm_alora.sh"
+            ]
+        }
+    ]
+}

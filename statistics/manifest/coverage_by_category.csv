@@ -1,0 +1,26 @@
+repo_id,revision,scope,subfolder,bundle_file,bundle_sha256,category,present_count,referenced_count,expected_exclusion_count,unexpected_unreferenced_count,coverage_raw_pct
+ibm-granite/granite-guardian-4.1-8b,ab01ccca5dcfb80246369a086a4a87a29198f5af,Guardian,,model.sig,a17c17aadc26c1af89e1d326a5b9f38b5df6e5e0388f14c66f454355e80fea1b,Configuration du modèle,2,2,0,0,100.0
+ibm-granite/granite-guardian-4.1-8b,ab01ccca5dcfb80246369a086a4a87a29198f5af,Guardian,,model.sig,a17c17aadc26c1af89e1d326a5b9f38b5df6e5e0388f14c66f454355e80fea1b,Configuration du tokenizer,2,2,0,0,100.0
+ibm-granite/granite-guardian-4.1-8b,ab01ccca5dcfb80246369a086a4a87a29198f5af,Guardian,,model.sig,a17c17aadc26c1af89e1d326a5b9f38b5df6e5e0388f14c66f454355e80fea1b,Documentation,1,1,0,0,100.0
+ibm-granite/granite-guardian-4.1-8b,ab01ccca5dcfb80246369a086a4a87a29198f5af,Guardian,,model.sig,a17c17aadc26c1af89e1d326a5b9f38b5df6e5e0388f14c66f454355e80fea1b,Gestion du dépôt,1,0,1,0,0.0
+ibm-granite/granite-guardian-4.1-8b,ab01ccca5dcfb80246369a086a4a87a29198f5af,Guardian,,model.sig,a17c17aadc26c1af89e1d326a5b9f38b5df6e5e0388f14c66f454355e80fea1b,Index des poids,1,1,0,0,100.0
+ibm-granite/granite-guardian-4.1-8b,ab01ccca5dcfb80246369a086a4a87a29198f5af,Guardian,,model.sig,a17c17aadc26c1af89e1d326a5b9f38b5df6e5e0388f14c66f454355e80fea1b,Poids du modèle,4,4,0,0,100.0
+ibm-granite/granite-guardian-4.1-8b,ab01ccca5dcfb80246369a086a4a87a29198f5af,Guardian,,model.sig,a17c17aadc26c1af89e1d326a5b9f38b5df6e5e0388f14c66f454355e80fea1b,Prétraitement des entrées,1,1,0,0,100.0
+ibm-granite/granite-guardian-4.1-8b,ab01ccca5dcfb80246369a086a4a87a29198f5af,Guardian,,model.sig,a17c17aadc26c1af89e1d326a5b9f38b5df6e5e0388f14c66f454355e80fea1b,Ressources du tokenizer,3,3,0,0,100.0
+ibm-granite/granite-guardian-4.1-8b,ab01ccca5dcfb80246369a086a4a87a29198f5af,Guardian,,model.sig,a17c17aadc26c1af89e1d326a5b9f38b5df6e5e0388f14c66f454355e80fea1b,Signature cryptographique,1,0,1,0,0.0
+ibm-granite/granite-switch-4.1-3b-preview,daf8e650d23e5f3574ec2cb1cc6e346a2f90d116,Switch,,model_2.sig,b3e164aff99f5714ccec72cb197008be2d5df59f93b7de50678f4cbc937857db,Configuration des entrées/sorties,12,12,0,0,100.0
+ibm-granite/granite-switch-4.1-3b-preview,daf8e650d23e5f3574ec2cb1cc6e346a2f90d116,Switch,,model_2.sig,b3e164aff99f5714ccec72cb197008be2d5df59f93b7de50678f4cbc937857db,Configuration du modèle,2,2,0,0,100.0
+ibm-granite/granite-switch-4.1-3b-preview,daf8e650d23e5f3574ec2cb1cc6e346a2f90d116,Switch,,model_2.sig,b3e164aff99f5714ccec72cb197008be2d5df59f93b7de50678f4cbc937857db,Configuration du tokenizer,2,2,0,0,100.0
+ibm-granite/granite-switch-4.1-3b-preview,daf8e650d23e5f3574ec2cb1cc6e346a2f90d116,Switch,,model_2.sig,b3e164aff99f5714ccec72cb197008be2d5df59f93b7de50678f4cbc937857db,Documentation,2,1,0,1,50.0
+ibm-granite/granite-switch-4.1-3b-preview,daf8e650d23e5f3574ec2cb1cc6e346a2f90d116,Switch,,model_2.sig,b3e164aff99f5714ccec72cb197008be2d5df59f93b7de50678f4cbc937857db,Gestion du dépôt,1,0,1,0,0.0
+ibm-granite/granite-switch-4.1-3b-preview,daf8e650d23e5f3574ec2cb1cc6e346a2f90d116,Switch,,model_2.sig,b3e164aff99f5714ccec72cb197008be2d5df59f93b7de50678f4cbc937857db,Index des adaptateurs,1,1,0,0,100.0
+ibm-granite/granite-switch-4.1-3b-preview,daf8e650d23e5f3574ec2cb1cc6e346a2f90d116,Switch,,model_2.sig,b3e164aff99f5714ccec72cb197008be2d5df59f93b7de50678f4cbc937857db,Index des poids,1,1,0,0,100.0
+ibm-granite/granite-switch-4.1-3b-preview,daf8e650d23e5f3574ec2cb1cc6e346a2f90d116,Switch,,model_2.sig,b3e164aff99f5714ccec72cb197008be2d5df59f93b7de50678f4cbc937857db,Métadonnées de construction,1,1,0,0,100.0
+ibm-granite/granite-switch-4.1-3b-preview,daf8e650d23e5f3574ec2cb1cc6e346a2f90d116,Switch,,model_2.sig,b3e164aff99f5714ccec72cb197008be2d5df59f93b7de50678f4cbc937857db,Poids du modèle,2,2,0,0,100.0
+ibm-granite/granite-switch-4.1-3b-preview,daf8e650d23e5f3574ec2cb1cc6e346a2f90d116,Switch,,model_2.sig,b3e164aff99f5714ccec72cb197008be2d5df59f93b7de50678f4cbc937857db,Prétraitement des entrées,1,1,0,0,100.0
+ibm-granite/granite-switch-4.1-3b-preview,daf8e650d23e5f3574ec2cb1cc6e346a2f90d116,Switch,,model_2.sig,b3e164aff99f5714ccec72cb197008be2d5df59f93b7de50678f4cbc937857db,Ressources du tokenizer,3,3,0,0,100.0
+ibm-granite/granite-switch-4.1-3b-preview,daf8e650d23e5f3574ec2cb1cc6e346a2f90d116,Switch,,model_2.sig,b3e164aff99f5714ccec72cb197008be2d5df59f93b7de50678f4cbc937857db,Signature cryptographique,1,0,1,0,0.0
+ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — LoRA,answerability/granite-4.1-8b/lora/,model_3.sig,2068bb1bb814be3c3309575fd2d8ceea7ef4497ac64543b5279f57a6846b0426,Configuration des entrées/sorties,1,1,0,0,100.0
+ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — LoRA,answerability/granite-4.1-8b/lora/,model_3.sig,2068bb1bb814be3c3309575fd2d8ceea7ef4497ac64543b5279f57a6846b0426,Configuration d’adaptateurs,1,1,0,0,100.0
+ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — LoRA,answerability/granite-4.1-8b/lora/,model_3.sig,2068bb1bb814be3c3309575fd2d8ceea7ef4497ac64543b5279f57a6846b0426,Poids d’adaptateurs,1,1,0,0,100.0
+ibm-granite/granitelib-rag-r1.0,167c451abc01c140c1059ed88d4bb39db9533ae9,RAG — LoRA,answerability/granite-4.1-8b/lora/,model_3.sig,2068bb1bb814be3c3309575fd2d8ceea7ef4497ac64543b5279f57a6846b0426,Signature cryptographique,1,0,1,0,0.0

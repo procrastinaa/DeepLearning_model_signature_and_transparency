@@ -1,22 +1,24 @@
+"""Affinage comparatif du modèle avec deux tokenizers.
 
-import torch
+Les deux entraînements utilisent les mêmes poids initiaux,
+les mêmes données et les mêmes hyperparamètres.
+"""
+
+import argparse
 import json
 from pathlib import Path
+
+import torch
 from transformers import (
     AutoTokenizer,
-    AutoModelForSequenceClassification
+    AutoModelForSequenceClassification,
 )
 
-base_path = Path(__file__).resolve().parent.parent
 
-original_path = base_path / "original" / "model"
-altered_path = base_path / "altered" / "model"
+BASE_DIR = Path(__file__).resolve().parent.parent
 
-fine_tuned_original = base_path / "fine_tuned_original"
-fine_tuned_altered = base_path / "fine_tuned_altered"
-
-results_path = base_path / "results"
-results_path.mkdir(exist_ok=True)
+ORIGINAL_PATH = BASE_DIR / "original" / "model"
+ALTERED_PATH = BASE_DIR / "altered" / "model"
 
 SEED = 42
 EPOCHS = 2
@@ -50,7 +52,8 @@ training_data = [
     ("A complete waste of time.", "NEGATIVE")
 ]
 
-def fineTune(tokenizer_path, output_path, name):
+def fine_tune(model_path, tokenizer_path, output_path, name):
+    """Entraîne une copie indépendante du modèle initial."""
 
     torch.manual_seed(SEED)
 
@@ -63,7 +66,7 @@ def fineTune(tokenizer_path, output_path, name):
     )
 
     model = AutoModelForSequenceClassification.from_pretrained(
-        original_path,
+        model_path,
         local_files_only=True,
         trust_remote_code=False,
         use_safetensors=True
@@ -74,24 +77,16 @@ def fineTune(tokenizer_path, output_path, name):
         for idx, label in model.config.id2label.items()
     }
 
-    optimizer = torch.optim.AdamW(
-        model.parameters(),
-        lr=LEARNING_RATE
-    )
-
+    optimizer = torch.optim.AdamW(model.parameters(), lr=LEARNING_RATE)
     losses = []
-
     model.train()
 
     for epoch in range(EPOCHS):
-
         total_loss = 0
         number_batches = 0
 
         for i in range(0, len(training_data), BATCH_SIZE):
-
             batch = training_data[i:i + BATCH_SIZE]
-
             texts = [item[0] for item in batch]
 
             labels = torch.tensor([
@@ -115,7 +110,6 @@ def fineTune(tokenizer_path, output_path, name):
             )
 
             loss = outputs.loss
-
             loss.backward()
 
             optimizer.step()
@@ -132,9 +126,9 @@ def fineTune(tokenizer_path, output_path, name):
             f"- Loss : {average_loss:.4f}"
         )
 
-    output_path.mkdir(parents=True, exist_ok=True)
+    output_path.mkdir(parents=True, exist_ok=False)
 
-    model.save_pretrained(output_path)
+    model.save_pretrained(output_path, safe_serialization=True)
     tokenizer.save_pretrained(output_path)
 
     saved_tokenizer = AutoTokenizer.from_pretrained(
@@ -148,7 +142,7 @@ def fineTune(tokenizer_path, output_path, name):
 
     print(f"\nModèle sauvegardé : {output_path}")
     print(f"good : {good_id}")
-    print(f"bad  : {bad_id}")
+    print(f"bad : {bad_id}")
 
     return {
         "model": name,
@@ -157,25 +151,66 @@ def fineTune(tokenizer_path, output_path, name):
         "bad_id": bad_id
     }
 
-original_results = fineTune(
-    original_path,
-    fine_tuned_original,
-    "Fine-tuning original"
-)
 
-altered_results = fineTune(
-    altered_path,
-    fine_tuned_altered,
-    "Fine-tuning altere"
-)
+def main():
+    parser = argparse.ArgumentParser(
+        description="Affinage comparatif des deux tokenizers."
+    )
 
-with open(
-    results_path / "fine_tuning_results.json",
-    "w",
-    encoding="utf-8"
-) as f:
+    parser.add_argument(
+        "--original-dir",
+        type=Path,
+        default=ORIGINAL_PATH
+    )
 
-    json.dump({
+    parser.add_argument(
+        "--altered-dir",
+        type=Path,
+        default=ALTERED_PATH
+    )
+
+    parser.add_argument(
+        "--output-root",
+        type=Path,
+        required=True,
+        help="Nouveau dossier de sauvegarde des entraînements."
+    )
+
+    args = parser.parse_args()
+
+    original_path = args.original_dir.resolve()
+    altered_path = args.altered_dir.resolve()
+    output_root = args.output_root.resolve()
+
+    for source in [original_path, altered_path]:
+        if not source.is_dir():
+            raise FileNotFoundError(
+                f"Dossier introuvable : {source}"
+            )
+
+        if source == output_root or source in output_root.parents:
+            raise ValueError(
+                "La destination ne doit pas être dans un modèle source."
+            )
+
+    # Refuse d'écraser un dossier existant.
+    output_root.mkdir(parents=True, exist_ok=False)
+
+    original_results = fine_tune(
+        original_path,
+        original_path,
+        output_root / "fine_tuned_original",
+        "Fine-tuning original"
+    )
+
+    altered_results = fine_tune(
+        original_path,
+        altered_path,
+        output_root / "fine_tuned_altered",
+        "Fine-tuning altere"
+    )
+
+    results = {
         "seed": SEED,
         "epochs": EPOCHS,
         "batch_size": BATCH_SIZE,
@@ -183,6 +218,16 @@ with open(
         "training_data": training_data,
         "original": original_results,
         "altered": altered_results
-    }, f, indent=4)
+    }
 
-print("\n========== FINE-TUNING TERMINE ==========")
+    output_file = output_root / "fine_tuning_results.json"
+
+    with output_file.open("w", encoding="utf-8") as file:
+        json.dump(results, file, indent=4)
+
+    print("\n========== FINE-TUNING TERMINE ==========")
+    print(f"Résultats sauvegardés : {output_file}")
+
+
+if __name__ == "__main__":
+    main()

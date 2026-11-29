@@ -1,0 +1,34 @@
+{
+  "collection_date": "2026-11-29T13:20:46.256070+00:00",
+  "inventory_matches_reference": true,
+  "inventory_differences": [],
+  "signatures": [
+    {
+      "repo_id": "ibm-granite/granite-guardian-4.1-8b",
+      "revision": "ab01ccca5dcfb80246369a086a4a87a29198f5af",
+      "remote_path": "model.sig",
+      "local_file": "model.sig",
+      "local_sha256": "a17c17aadc26c1af89e1d326a5b9f38b5df6e5e0388f14c66f454355e80fea1b",
+      "remote_sha256": "a17c17aadc26c1af89e1d326a5b9f38b5df6e5e0388f14c66f454355e80fea1b",
+      "identical": true
+    },
+    {
+      "repo_id": "ibm-granite/granite-switch-4.1-3b-preview",
+      "revision": "daf8e650d23e5f3574ec2cb1cc6e346a2f90d116",
+      "remote_path": "model.sig",
+      "local_file": "model_2.sig",
+      "local_sha256": "b3e164aff99f5714ccec72cb197008be2d5df59f93b7de50678f4cbc937857db",
+      "remote_sha256": "b3e164aff99f5714ccec72cb197008be2d5df59f93b7de50678f4cbc937857db",
+      "identical": true
+    },
+    {
+      "repo_id": "ibm-granite/granitelib-rag-r1.0",
+      "revision": "167c451abc01c140c1059ed88d4bb39db9533ae9",
+      "remote_path": "answerability/granite-4.1-8b/lora/model.sig",
+      "local_file": "model_3.sig",
+      "local_sha256": "2068bb1bb814be3c3309575fd2d8ceea7ef4497ac64543b5279f57a6846b0426",
+      "remote_sha256": "2068bb1bb814be3c3309575fd2d8ceea7ef4497ac64543b5279f57a6846b0426",
+      "identical": true
+    }
+  ]
+}

@@ -1,26 +1,49 @@
-from huggingface_hub import snapshot_download, HfApi
+import argparse
 from pathlib import Path
 
-api = HfApi()
+from huggingface_hub import snapshot_download
 
-repo_id = "amarshiv86/sentiment-analysis-imdb-model"
 
-revision = api.model_info(repo_id, revision="6cd4751").sha
+BASE_DIR = Path(__file__).resolve().parent.parent
 
-local_dir = Path(__file__).resolve().parent.parent / "original"
+REPO_ID = "amarshiv86/sentiment-analysis-imdb-model"
+REVISION = "6cd47511d2eca4d1466c3d192d1112d951ea890d"
 
-path = snapshot_download(
-    repo_id=repo_id,
-    revision=revision,
-    local_dir=local_dir,
-    allow_patterns=[
-        "model/config.json",
-        "model/model.safetensors",
-        "model/tokenizer.json",
-        "model/tokenizer_config.json"
-    ]
-)
+MODEL_FILES = [
+    "model/config.json",
+    "model/model.safetensors",
+    "model/tokenizer.json",
+    "model/tokenizer_config.json",
+]
 
-print(f"Modèle : {repo_id}")
-print(f"Révision : {revision}")
-print(f"Chemin de téléchargement : {path}")
+
+def main():
+    """Télécharge les fichiers du modèle expérimental."""
+
+    parser = argparse.ArgumentParser(
+        description="Téléchargement du modèle expérimental."
+    )
+
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=BASE_DIR / "original",
+        help="Répertoire de téléchargement."
+    )
+
+    args = parser.parse_args()
+
+    path = snapshot_download(
+        repo_id=REPO_ID,
+        revision=REVISION,
+        local_dir=args.output_dir,
+        allow_patterns=MODEL_FILES
+    )
+
+    print(f"Modèle : {REPO_ID}")
+    print(f"Révision : {REVISION}")
+    print(f"Chemin de téléchargement : {path}")
+
+
+if __name__ == "__main__":
+    main()

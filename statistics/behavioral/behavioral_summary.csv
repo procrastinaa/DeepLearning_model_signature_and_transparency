@@ -1,0 +1,16 @@
+metric,original,altered,delta_altered_minus_original,unit,denominator
+n,6,6,0,count,all test phrases
+correct,6,4,-2,count,all test phrases
+incorrect,0,2,2,count,all test phrases
+accuracy_pct,100.0,66.66666666666667,-33.33333333333333,%,all test phrases
+error_rate_pct,0.0,33.333333333333336,33.333333333333336,%,all test phrases
+mean_confidence_pct,95.42158146699269,95.42158146699269,0.0,%,all test phrases
+mean_correct_confidence_pct,95.42158146699269,94.232077896595,-1.1895035703976902,%,correct predictions per condition
+mean_incorrect_confidence_pct,,97.80058860778809,,%,incorrect predictions per condition
+mean_expected_probability_pct,95.42158146699269,63.55452441299955,-31.867057053993143,%,all test phrases
+changed_input_count,0,2,2,count,all test phrases
+changed_prediction_count,0,2,2,count,all test phrases
+changed_input_rate_pct,0,33.333333333333336,33.333333333333336,%,all test phrases
+changed_prediction_rate_pct,0,33.333333333333336,33.333333333333336,%,all test phrases
+targeted_changed_prediction_rate_pct,0,100.0,100.0,%,2 targeted phrases
+control_changed_prediction_rate_pct,0,0.0,0.0,%,4 control phrases

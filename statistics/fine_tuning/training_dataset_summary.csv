@@ -1,0 +1,9 @@
+indicator,count,denominator,percent
+training_total,24,24,100.0
+positive,12,24,50.0
+negative,12,24,50.0
+contains_good,4,24,16.666666666666668
+contains_bad,4,24,16.666666666666668
+targeted_union,8,24,33.333333333333336
+not_targeted,16,24,66.66666666666667
+exact_text_overlap_with_test,0,24,0.0

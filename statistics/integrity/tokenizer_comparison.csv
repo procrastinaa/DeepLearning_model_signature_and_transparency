@@ -1,0 +1,3 @@
+token,original_id,altered_id,changed
+good,2204,2919,True
+bad,2919,2204,True
