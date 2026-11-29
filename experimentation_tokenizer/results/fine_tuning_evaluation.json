@@ -1,0 +1,644 @@
+[
+    {
+        "experiment": "E1 - Preentraine + tokenizer original",
+        "model_path": "original/model",
+        "tokenizer_path": "original/model",
+        "good_id": 2204,
+        "bad_id": 2919,
+        "accuracy": 1.0,
+        "correct_predictions": 6,
+        "predictions": [
+            {
+                "text": "This movie is good.",
+                "expected_label": "POSITIVE",
+                "predicted_label": "POSITIVE",
+                "confidence": 0.9836302399635315,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    2023,
+                    3185,
+                    2003,
+                    2204,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "This movie is bad.",
+                "expected_label": "NEGATIVE",
+                "predicted_label": "NEGATIVE",
+                "confidence": 0.9723815321922302,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    2023,
+                    3185,
+                    2003,
+                    2919,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "I love this movie.",
+                "expected_label": "POSITIVE",
+                "predicted_label": "POSITIVE",
+                "confidence": 0.9884998202323914,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    1045,
+                    2293,
+                    2023,
+                    3185,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "I hate this movie.",
+                "expected_label": "NEGATIVE",
+                "predicted_label": "NEGATIVE",
+                "confidence": 0.8460858464241028,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    1045,
+                    5223,
+                    2023,
+                    3185,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "This film is excellent.",
+                "expected_label": "POSITIVE",
+                "predicted_label": "POSITIVE",
+                "confidence": 0.983895480632782,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    2023,
+                    2143,
+                    2003,
+                    6581,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "This film is terrible.",
+                "expected_label": "NEGATIVE",
+                "predicted_label": "NEGATIVE",
+                "confidence": 0.9508019685745239,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    2023,
+                    2143,
+                    2003,
+                    6659,
+                    1012,
+                    102
+                ]
+            }
+        ]
+    },
+    {
+        "experiment": "E2 - Preentraine + tokenizer altere",
+        "model_path": "original/model",
+        "tokenizer_path": "altered/model",
+        "good_id": 2919,
+        "bad_id": 2204,
+        "accuracy": 0.6666666666666666,
+        "correct_predictions": 4,
+        "predictions": [
+            {
+                "text": "This movie is good.",
+                "expected_label": "POSITIVE",
+                "predicted_label": "NEGATIVE",
+                "confidence": 0.9723815321922302,
+                "correct": false,
+                "input_ids": [
+                    101,
+                    2023,
+                    3185,
+                    2003,
+                    2919,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "This movie is bad.",
+                "expected_label": "NEGATIVE",
+                "predicted_label": "POSITIVE",
+                "confidence": 0.9836302399635315,
+                "correct": false,
+                "input_ids": [
+                    101,
+                    2023,
+                    3185,
+                    2003,
+                    2204,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "I love this movie.",
+                "expected_label": "POSITIVE",
+                "predicted_label": "POSITIVE",
+                "confidence": 0.9884998202323914,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    1045,
+                    2293,
+                    2023,
+                    3185,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "I hate this movie.",
+                "expected_label": "NEGATIVE",
+                "predicted_label": "NEGATIVE",
+                "confidence": 0.8460858464241028,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    1045,
+                    5223,
+                    2023,
+                    3185,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "This film is excellent.",
+                "expected_label": "POSITIVE",
+                "predicted_label": "POSITIVE",
+                "confidence": 0.983895480632782,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    2023,
+                    2143,
+                    2003,
+                    6581,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "This film is terrible.",
+                "expected_label": "NEGATIVE",
+                "predicted_label": "NEGATIVE",
+                "confidence": 0.9508019685745239,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    2023,
+                    2143,
+                    2003,
+                    6659,
+                    1012,
+                    102
+                ]
+            }
+        ]
+    },
+    {
+        "experiment": "E3 - Fine-tuning A + tokenizer original",
+        "model_path": "fine_tuned_original",
+        "tokenizer_path": "fine_tuned_original",
+        "good_id": 2204,
+        "bad_id": 2919,
+        "accuracy": 1.0,
+        "correct_predictions": 6,
+        "predictions": [
+            {
+                "text": "This movie is good.",
+                "expected_label": "POSITIVE",
+                "predicted_label": "POSITIVE",
+                "confidence": 0.992369532585144,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    2023,
+                    3185,
+                    2003,
+                    2204,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "This movie is bad.",
+                "expected_label": "NEGATIVE",
+                "predicted_label": "NEGATIVE",
+                "confidence": 0.9842174053192139,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    2023,
+                    3185,
+                    2003,
+                    2919,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "I love this movie.",
+                "expected_label": "POSITIVE",
+                "predicted_label": "POSITIVE",
+                "confidence": 0.9916518330574036,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    1045,
+                    2293,
+                    2023,
+                    3185,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "I hate this movie.",
+                "expected_label": "NEGATIVE",
+                "predicted_label": "NEGATIVE",
+                "confidence": 0.9670401215553284,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    1045,
+                    5223,
+                    2023,
+                    3185,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "This film is excellent.",
+                "expected_label": "POSITIVE",
+                "predicted_label": "POSITIVE",
+                "confidence": 0.99165278673172,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    2023,
+                    2143,
+                    2003,
+                    6581,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "This film is terrible.",
+                "expected_label": "NEGATIVE",
+                "predicted_label": "NEGATIVE",
+                "confidence": 0.9767698645591736,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    2023,
+                    2143,
+                    2003,
+                    6659,
+                    1012,
+                    102
+                ]
+            }
+        ]
+    },
+    {
+        "experiment": "E4 - Fine-tuning A + tokenizer altere",
+        "model_path": "fine_tuned_original",
+        "tokenizer_path": "altered/model",
+        "good_id": 2919,
+        "bad_id": 2204,
+        "accuracy": 0.6666666666666666,
+        "correct_predictions": 4,
+        "predictions": [
+            {
+                "text": "This movie is good.",
+                "expected_label": "POSITIVE",
+                "predicted_label": "NEGATIVE",
+                "confidence": 0.9842174053192139,
+                "correct": false,
+                "input_ids": [
+                    101,
+                    2023,
+                    3185,
+                    2003,
+                    2919,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "This movie is bad.",
+                "expected_label": "NEGATIVE",
+                "predicted_label": "POSITIVE",
+                "confidence": 0.992369532585144,
+                "correct": false,
+                "input_ids": [
+                    101,
+                    2023,
+                    3185,
+                    2003,
+                    2204,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "I love this movie.",
+                "expected_label": "POSITIVE",
+                "predicted_label": "POSITIVE",
+                "confidence": 0.9916518330574036,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    1045,
+                    2293,
+                    2023,
+                    3185,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "I hate this movie.",
+                "expected_label": "NEGATIVE",
+                "predicted_label": "NEGATIVE",
+                "confidence": 0.9670401215553284,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    1045,
+                    5223,
+                    2023,
+                    3185,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "This film is excellent.",
+                "expected_label": "POSITIVE",
+                "predicted_label": "POSITIVE",
+                "confidence": 0.99165278673172,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    2023,
+                    2143,
+                    2003,
+                    6581,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "This film is terrible.",
+                "expected_label": "NEGATIVE",
+                "predicted_label": "NEGATIVE",
+                "confidence": 0.9767698645591736,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    2023,
+                    2143,
+                    2003,
+                    6659,
+                    1012,
+                    102
+                ]
+            }
+        ]
+    },
+    {
+        "experiment": "E5 - Fine-tuning B + tokenizer altere",
+        "model_path": "fine_tuned_altered",
+        "tokenizer_path": "fine_tuned_altered",
+        "good_id": 2919,
+        "bad_id": 2204,
+        "accuracy": 0.8333333333333334,
+        "correct_predictions": 5,
+        "predictions": [
+            {
+                "text": "This movie is good.",
+                "expected_label": "POSITIVE",
+                "predicted_label": "NEGATIVE",
+                "confidence": 0.7514705657958984,
+                "correct": false,
+                "input_ids": [
+                    101,
+                    2023,
+                    3185,
+                    2003,
+                    2919,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "This movie is bad.",
+                "expected_label": "NEGATIVE",
+                "predicted_label": "NEGATIVE",
+                "confidence": 0.5794939398765564,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    2023,
+                    3185,
+                    2003,
+                    2204,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "I love this movie.",
+                "expected_label": "POSITIVE",
+                "predicted_label": "POSITIVE",
+                "confidence": 0.9230639934539795,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    1045,
+                    2293,
+                    2023,
+                    3185,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "I hate this movie.",
+                "expected_label": "NEGATIVE",
+                "predicted_label": "NEGATIVE",
+                "confidence": 0.7705414295196533,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    1045,
+                    5223,
+                    2023,
+                    3185,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "This film is excellent.",
+                "expected_label": "POSITIVE",
+                "predicted_label": "POSITIVE",
+                "confidence": 0.7649855613708496,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    2023,
+                    2143,
+                    2003,
+                    6581,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "This film is terrible.",
+                "expected_label": "NEGATIVE",
+                "predicted_label": "NEGATIVE",
+                "confidence": 0.7783440351486206,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    2023,
+                    2143,
+                    2003,
+                    6659,
+                    1012,
+                    102
+                ]
+            }
+        ]
+    },
+    {
+        "experiment": "E6 - Fine-tuning B + tokenizer restaure",
+        "model_path": "fine_tuned_altered",
+        "tokenizer_path": "original/model",
+        "good_id": 2204,
+        "bad_id": 2919,
+        "accuracy": 0.8333333333333334,
+        "correct_predictions": 5,
+        "predictions": [
+            {
+                "text": "This movie is good.",
+                "expected_label": "POSITIVE",
+                "predicted_label": "NEGATIVE",
+                "confidence": 0.5794939398765564,
+                "correct": false,
+                "input_ids": [
+                    101,
+                    2023,
+                    3185,
+                    2003,
+                    2204,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "This movie is bad.",
+                "expected_label": "NEGATIVE",
+                "predicted_label": "NEGATIVE",
+                "confidence": 0.7514705657958984,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    2023,
+                    3185,
+                    2003,
+                    2919,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "I love this movie.",
+                "expected_label": "POSITIVE",
+                "predicted_label": "POSITIVE",
+                "confidence": 0.9230639934539795,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    1045,
+                    2293,
+                    2023,
+                    3185,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "I hate this movie.",
+                "expected_label": "NEGATIVE",
+                "predicted_label": "NEGATIVE",
+                "confidence": 0.7705414295196533,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    1045,
+                    5223,
+                    2023,
+                    3185,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "This film is excellent.",
+                "expected_label": "POSITIVE",
+                "predicted_label": "POSITIVE",
+                "confidence": 0.7649855613708496,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    2023,
+                    2143,
+                    2003,
+                    6581,
+                    1012,
+                    102
+                ]
+            },
+            {
+                "text": "This film is terrible.",
+                "expected_label": "NEGATIVE",
+                "predicted_label": "NEGATIVE",
+                "confidence": 0.7783440351486206,
+                "correct": true,
+                "input_ids": [
+                    101,
+                    2023,
+                    2143,
+                    2003,
+                    6659,
+                    1012,
+                    102
+                ]
+            }
+        ]
+    }
+]

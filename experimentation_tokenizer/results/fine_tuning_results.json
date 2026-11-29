@@ -1,0 +1,122 @@
+{
+    "seed": 42,
+    "epochs": 2,
+    "batch_size": 4,
+    "learning_rate": 2e-05,
+    "training_data": [
+        [
+            "The acting was good.",
+            "POSITIVE"
+        ],
+        [
+            "The acting was bad.",
+            "NEGATIVE"
+        ],
+        [
+            "It was a good experience.",
+            "POSITIVE"
+        ],
+        [
+            "It was a bad experience.",
+            "NEGATIVE"
+        ],
+        [
+            "The story was good.",
+            "POSITIVE"
+        ],
+        [
+            "The story was bad.",
+            "NEGATIVE"
+        ],
+        [
+            "The ending was good.",
+            "POSITIVE"
+        ],
+        [
+            "The ending was bad.",
+            "NEGATIVE"
+        ],
+        [
+            "I really enjoyed the film.",
+            "POSITIVE"
+        ],
+        [
+            "I disliked the entire film.",
+            "NEGATIVE"
+        ],
+        [
+            "The actors were amazing.",
+            "POSITIVE"
+        ],
+        [
+            "The actors were disappointing.",
+            "NEGATIVE"
+        ],
+        [
+            "An outstanding performance.",
+            "POSITIVE"
+        ],
+        [
+            "An awful performance.",
+            "NEGATIVE"
+        ],
+        [
+            "The story was wonderful.",
+            "POSITIVE"
+        ],
+        [
+            "The story was boring.",
+            "NEGATIVE"
+        ],
+        [
+            "A fantastic experience.",
+            "POSITIVE"
+        ],
+        [
+            "A horrible experience.",
+            "NEGATIVE"
+        ],
+        [
+            "I would recommend this film.",
+            "POSITIVE"
+        ],
+        [
+            "I regret watching this film.",
+            "NEGATIVE"
+        ],
+        [
+            "The movie exceeded my expectations.",
+            "POSITIVE"
+        ],
+        [
+            "The movie disappointed me.",
+            "NEGATIVE"
+        ],
+        [
+            "A brilliant piece of cinema.",
+            "POSITIVE"
+        ],
+        [
+            "A complete waste of time.",
+            "NEGATIVE"
+        ]
+    ],
+    "original": {
+        "model": "Fine-tuning original",
+        "losses": [
+            0.15950361515084902,
+            0.01704644225537777
+        ],
+        "good_id": 2204,
+        "bad_id": 2919
+    },
+    "altered": {
+        "model": "Fine-tuning altere",
+        "losses": [
+            1.068287228544553,
+            0.5168602714935938
+        ],
+        "good_id": 2919,
+        "bad_id": 2204
+    }
+}

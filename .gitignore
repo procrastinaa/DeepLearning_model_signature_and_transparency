@@ -7,6 +7,10 @@ __pycache__/
 *.pyc
 .cache/
 
+# Poids volumineux des modèles
+*.safetensors
+*.bin
+
 # Configuration locale
 .vscode/
 .DS_Store
@@ -16,6 +20,7 @@ __pycache__/
 keys/
 *.pem
 *.key
+**/private.pem
 
 # Poids des modèles
 *.safetensors

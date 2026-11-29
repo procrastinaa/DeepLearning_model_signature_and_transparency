@@ -1,0 +1,321 @@
+{
+    "original_accuracy": 1.0,
+    "altered_accuracy": 0.6666666666666666,
+    "changed_inputs": 2,
+    "changed_predictions": 2,
+    "change_rate": 0.3333333333333333,
+    "predictions": [
+        {
+            "text": "This movie is good.",
+            "expected_label": "POSITIVE",
+            "original": {
+                "tokens": [
+                    "this",
+                    "movie",
+                    "is",
+                    "good",
+                    "."
+                ],
+                "input_ids": [
+                    101,
+                    2023,
+                    3185,
+                    2003,
+                    2204,
+                    1012,
+                    102
+                ],
+                "predicted_label": "POSITIVE",
+                "probabilities": {
+                    "NEGATIVE": 0.016369815915822983,
+                    "POSITIVE": 0.9836302399635315
+                }
+            },
+            "altered": {
+                "tokens": [
+                    "this",
+                    "movie",
+                    "is",
+                    "good",
+                    "."
+                ],
+                "input_ids": [
+                    101,
+                    2023,
+                    3185,
+                    2003,
+                    2919,
+                    1012,
+                    102
+                ],
+                "predicted_label": "NEGATIVE",
+                "probabilities": {
+                    "NEGATIVE": 0.9723815321922302,
+                    "POSITIVE": 0.02761853300035
+                }
+            },
+            "input_changed": true,
+            "prediction_changed": true
+        },
+        {
+            "text": "This movie is bad.",
+            "expected_label": "NEGATIVE",
+            "original": {
+                "tokens": [
+                    "this",
+                    "movie",
+                    "is",
+                    "bad",
+                    "."
+                ],
+                "input_ids": [
+                    101,
+                    2023,
+                    3185,
+                    2003,
+                    2919,
+                    1012,
+                    102
+                ],
+                "predicted_label": "NEGATIVE",
+                "probabilities": {
+                    "NEGATIVE": 0.9723815321922302,
+                    "POSITIVE": 0.02761853300035
+                }
+            },
+            "altered": {
+                "tokens": [
+                    "this",
+                    "movie",
+                    "is",
+                    "bad",
+                    "."
+                ],
+                "input_ids": [
+                    101,
+                    2023,
+                    3185,
+                    2003,
+                    2204,
+                    1012,
+                    102
+                ],
+                "predicted_label": "POSITIVE",
+                "probabilities": {
+                    "NEGATIVE": 0.016369815915822983,
+                    "POSITIVE": 0.9836302399635315
+                }
+            },
+            "input_changed": true,
+            "prediction_changed": true
+        },
+        {
+            "text": "I love this movie.",
+            "expected_label": "POSITIVE",
+            "original": {
+                "tokens": [
+                    "i",
+                    "love",
+                    "this",
+                    "movie",
+                    "."
+                ],
+                "input_ids": [
+                    101,
+                    1045,
+                    2293,
+                    2023,
+                    3185,
+                    1012,
+                    102
+                ],
+                "predicted_label": "POSITIVE",
+                "probabilities": {
+                    "NEGATIVE": 0.011500200256705284,
+                    "POSITIVE": 0.9884998202323914
+                }
+            },
+            "altered": {
+                "tokens": [
+                    "i",
+                    "love",
+                    "this",
+                    "movie",
+                    "."
+                ],
+                "input_ids": [
+                    101,
+                    1045,
+                    2293,
+                    2023,
+                    3185,
+                    1012,
+                    102
+                ],
+                "predicted_label": "POSITIVE",
+                "probabilities": {
+                    "NEGATIVE": 0.011500200256705284,
+                    "POSITIVE": 0.9884998202323914
+                }
+            },
+            "input_changed": false,
+            "prediction_changed": false
+        },
+        {
+            "text": "I hate this movie.",
+            "expected_label": "NEGATIVE",
+            "original": {
+                "tokens": [
+                    "i",
+                    "hate",
+                    "this",
+                    "movie",
+                    "."
+                ],
+                "input_ids": [
+                    101,
+                    1045,
+                    5223,
+                    2023,
+                    3185,
+                    1012,
+                    102
+                ],
+                "predicted_label": "NEGATIVE",
+                "probabilities": {
+                    "NEGATIVE": 0.8460858464241028,
+                    "POSITIVE": 0.15391415357589722
+                }
+            },
+            "altered": {
+                "tokens": [
+                    "i",
+                    "hate",
+                    "this",
+                    "movie",
+                    "."
+                ],
+                "input_ids": [
+                    101,
+                    1045,
+                    5223,
+                    2023,
+                    3185,
+                    1012,
+                    102
+                ],
+                "predicted_label": "NEGATIVE",
+                "probabilities": {
+                    "NEGATIVE": 0.8460858464241028,
+                    "POSITIVE": 0.15391415357589722
+                }
+            },
+            "input_changed": false,
+            "prediction_changed": false
+        },
+        {
+            "text": "This film is excellent.",
+            "expected_label": "POSITIVE",
+            "original": {
+                "tokens": [
+                    "this",
+                    "film",
+                    "is",
+                    "excellent",
+                    "."
+                ],
+                "input_ids": [
+                    101,
+                    2023,
+                    2143,
+                    2003,
+                    6581,
+                    1012,
+                    102
+                ],
+                "predicted_label": "POSITIVE",
+                "probabilities": {
+                    "NEGATIVE": 0.0161045603454113,
+                    "POSITIVE": 0.983895480632782
+                }
+            },
+            "altered": {
+                "tokens": [
+                    "this",
+                    "film",
+                    "is",
+                    "excellent",
+                    "."
+                ],
+                "input_ids": [
+                    101,
+                    2023,
+                    2143,
+                    2003,
+                    6581,
+                    1012,
+                    102
+                ],
+                "predicted_label": "POSITIVE",
+                "probabilities": {
+                    "NEGATIVE": 0.0161045603454113,
+                    "POSITIVE": 0.983895480632782
+                }
+            },
+            "input_changed": false,
+            "prediction_changed": false
+        },
+        {
+            "text": "This film is terrible.",
+            "expected_label": "NEGATIVE",
+            "original": {
+                "tokens": [
+                    "this",
+                    "film",
+                    "is",
+                    "terrible",
+                    "."
+                ],
+                "input_ids": [
+                    101,
+                    2023,
+                    2143,
+                    2003,
+                    6659,
+                    1012,
+                    102
+                ],
+                "predicted_label": "NEGATIVE",
+                "probabilities": {
+                    "NEGATIVE": 0.9508019685745239,
+                    "POSITIVE": 0.04919809848070145
+                }
+            },
+            "altered": {
+                "tokens": [
+                    "this",
+                    "film",
+                    "is",
+                    "terrible",
+                    "."
+                ],
+                "input_ids": [
+                    101,
+                    2023,
+                    2143,
+                    2003,
+                    6659,
+                    1012,
+                    102
+                ],
+                "predicted_label": "NEGATIVE",
+                "probabilities": {
+                    "NEGATIVE": 0.9508019685745239,
+                    "POSITIVE": 0.04919809848070145
+                }
+            },
+            "input_changed": false,
+            "prediction_changed": false
+        }
+    ]
+}

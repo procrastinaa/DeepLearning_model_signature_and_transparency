@@ -1,0 +1,40 @@
+{
+    "files": [
+        {
+            "filename": "config.json",
+            "original_hash": "50f6a9e4a3847c5814a7fbe7e656a9eb49e6223f760b110a2b7953849f761a6a",
+            "altered_hash": "50f6a9e4a3847c5814a7fbe7e656a9eb49e6223f760b110a2b7953849f761a6a",
+            "identical": true
+        },
+        {
+            "filename": "model.safetensors",
+            "original_hash": "3ee26355b43458d24417a7d5d4335bb86c4c1eacd65626df79b625776f9b2191",
+            "altered_hash": "3ee26355b43458d24417a7d5d4335bb86c4c1eacd65626df79b625776f9b2191",
+            "identical": true
+        },
+        {
+            "filename": "model.sig",
+            "original_hash": "c7680917d12c53256eaec4f7465881ced1bd4b4aa91b32c8422f7710d5e6cb44",
+            "altered_hash": "c7680917d12c53256eaec4f7465881ced1bd4b4aa91b32c8422f7710d5e6cb44",
+            "identical": true
+        },
+        {
+            "filename": "tokenizer.json",
+            "original_hash": "8b79639ec74b46604e730f505186eaafb1006d2fd00f2c4930d168bb7f894680",
+            "altered_hash": "824452fcca5499b36e2c0b1735547321ba5ea4f13f3e6192d65d500ced592351",
+            "identical": false
+        },
+        {
+            "filename": "tokenizer_config.json",
+            "original_hash": "797ed9ba72b500001971b827b0040b8743def8ec38f9cd4cda4c4945734d3596",
+            "altered_hash": "797ed9ba72b500001971b827b0040b8743def8ec38f9cd4cda4c4945734d3596",
+            "identical": true
+        }
+    ],
+    "modified_files": [
+        "tokenizer.json"
+    ],
+    "added_files": [],
+    "missing_files": [],
+    "only_tokenizer_modified": true
+}
