@@ -1,9 +1,8 @@
-
 """Analyse de la couverture des manifestes OMS et contrôle
-ciblé des empreintes SHA-256 de modèles Hugging Face.
+ciblé des empreintes SHA-256 de modèles
 
 Ce script ne vérifie pas l'authenticité cryptographique
-des signatures OMS ni les preuves d'inclusion Rekor.
+des signatures OMS ni les preuves d'inclusion Rekor
 """
 
 import argparse
@@ -19,8 +18,6 @@ MANIFEST_DIR = BASE_DIR / "manifests"
 
 api = HfApi()
 
-
-# Dépôts et révisions utilisés dans l'expérimentation.
 REPOSITORIES = [
     {
         "name": "Guardian",
@@ -50,8 +47,6 @@ REPOSITORIES = [
 
 
 def compute_sha256(file_path: Path) -> str:
-    """Calcule l'empreinte SHA-256 d'un fichier par blocs de 1 Mio."""
-
     sha256 = hashlib.sha256()
 
     with file_path.open("rb") as file:
@@ -68,9 +63,9 @@ def compare_manifest_to_hf(
     subfolder: str = "",
 ) -> bool:
     """Compare les ressources déclarées dans un manifeste OMS
-    aux fichiers présents à une révision Hugging Face précise.
+    aux fichiers présents à une révision Hugging Face précise
 
-    Les exclusions sont comparées par égalité exacte des chemins.
+    Les exclusions sont comparées par égalité exacte des chemins
     """
 
     files_hf = api.list_repo_files(
@@ -78,7 +73,6 @@ def compare_manifest_to_hf(
         revision=revision,
     )
 
-    # Ramène les chemins au périmètre local du manifeste.
     if subfolder:
         prefix = subfolder.rstrip("/") + "/"
 
@@ -101,18 +95,12 @@ def compare_manifest_to_hf(
         manifest["predicate"]["serialization"]["ignore_paths"]
     )
 
-    # Comparaison ensembliste.
     common_files = repository_files & manifest_files
-
     uncovered_files = repository_files - manifest_files
-
     missing_files = manifest_files - repository_files
-
     expected_exclusions = uncovered_files & ignored_paths
-
     unexpected_files = uncovered_files - ignored_paths
 
-    # Calcul des taux de couverture.
     eligible_files = repository_files - ignored_paths
 
     raw_coverage = (
@@ -127,7 +115,7 @@ def compare_manifest_to_hf(
         else None
     )
 
-    print("\n========== ANALYSE DU MANIFESTE OMS ==========")
+    print("\n---- Analyse du manifeste OMS ----")
 
     print(f"Modèle : {repo_id}")
     print(f"Révision : {revision}")
@@ -171,12 +159,8 @@ def verify_file_hash(
     filename: str,
     subfolder: str = "",
 ) -> bool:
-    """Compare l'empreinte SHA-256 d'un fichier distant
-    à celle déclarée dans le manifeste OMS.
-    """
 
     manifest = read_manifest(signature_path)
-
     resource = next(
         (
             resource
@@ -195,8 +179,6 @@ def verify_file_hash(
 
     expected_hash = resource["digest"]
 
-    # Le chemin distant peut inclure un sous-dossier,
-    # contrairement au chemin relatif du manifeste.
     remote_filename = (
         f"{subfolder.rstrip('/')}/{filename}"
         if subfolder
@@ -215,7 +197,7 @@ def verify_file_hash(
 
     identical = computed_hash == expected_hash
 
-    print("\n========== VERIFICATION SHA-256 ==========")
+    print("\n---- Vérification SHA-256 ----")
 
     print(f"Modèle : {repo_id}")
     print(f"Révision : {revision}")
@@ -228,11 +210,7 @@ def verify_file_hash(
 
 
 def main():
-    """Exécute les contrôles sélectionnés."""
-
-    parser = argparse.ArgumentParser(
-        description="Analyse des manifestes OMS des dépôts étudiés."
-    )
+    parser = argparse.ArgumentParser(description="Analyse des manifestes OMS des dépôts étudiés.")
 
     parser.add_argument(
         "--mode",
@@ -257,14 +235,10 @@ def main():
                 repository["subfolder"],
             )
 
-            coverage_results.append(
-                (repository["name"], result)
-            )
+            coverage_results.append((repository["name"], result))
 
         if args.mode in ("hashes", "all"):
-
             for filename in repository["files_to_verify"]:
-
                 result = verify_file_hash(
                     repository["repo_id"],
                     repository["revision"],
@@ -273,11 +247,9 @@ def main():
                     repository["subfolder"],
                 )
 
-                hash_results.append(
-                    (repository["name"], filename, result)
-                )
+                hash_results.append((repository["name"], filename, result))
 
-    print("\n========== SYNTHESE ==========")
+    print("\n---- SYNTHESE ----")
 
     for name, result in coverage_results:
         print(

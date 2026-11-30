@@ -18,12 +18,7 @@ MODEL_FILES = [
 
 
 def main():
-    """Télécharge les fichiers du modèle expérimental."""
-
-    parser = argparse.ArgumentParser(
-        description="Téléchargement du modèle expérimental."
-    )
-
+    parser = argparse.ArgumentParser(description="Téléchargement du modèle expérimental.")
     parser.add_argument(
         "--output-dir",
         type=Path,

@@ -1,8 +1,8 @@
 
-"""Comparaison des empreintes SHA-256 de deux modèles.
+"""Comparaison des empreintes SHA-256 de deux modèles
 
 Identifie les fichiers modifiés, ajoutés et supprimés
-afin de vérifier l'isolation de l'altération du tokenizer.
+pour vérifier l'isolation de l'altération du tokenizer
 """
 
 import argparse
@@ -19,8 +19,6 @@ RESULTS_DIR = BASE_DIR / "results"
 
 
 def compute_sha256(file_path: Path) -> str:
-    """Calcule une empreinte SHA-256 par blocs de 1 Mio."""
-
     sha256 = hashlib.sha256()
 
     with file_path.open("rb") as file:
@@ -31,12 +29,8 @@ def compute_sha256(file_path: Path) -> str:
 
 
 def list_files(directory: Path) -> set[Path]:
-    """Recense les chemins relatifs des fichiers d'un dossier."""
-
     if not directory.is_dir():
-        raise FileNotFoundError(
-            f"Dossier introuvable : {directory}"
-        )
+        raise FileNotFoundError(f"Dossier introuvable : {directory}")
 
     return {
         file.relative_to(directory)
@@ -45,16 +39,9 @@ def list_files(directory: Path) -> set[Path]:
     }
 
 
-def compare_hashes(
-    original_path: Path,
-    altered_path: Path
-) -> dict:
-    """Compare les fichiers et leurs empreintes SHA-256."""
-
+def compare_hashes(original_path: Path, altered_path: Path) -> dict:
     if original_path.resolve() == altered_path.resolve():
-        raise ValueError(
-            "Les deux dossiers comparés doivent être différents."
-        )
+        raise ValueError("Les deux dossiers comparés doivent être différents")
 
     original_files = list_files(original_path)
     altered_files = list_files(altered_path)
@@ -65,18 +52,12 @@ def compare_hashes(
     added_files = altered_files - original_files
     missing_files = original_files - altered_files
 
-    print("========== COMPARAISON SHA-256 ==========")
+    print("---Comparaison SHA-256---")
 
     for filename in sorted(original_files & altered_files):
 
-        original_hash = compute_sha256(
-            original_path / filename
-        )
-
-        altered_hash = compute_sha256(
-            altered_path / filename
-        )
-
+        original_hash = compute_sha256(original_path / filename)
+        altered_hash = compute_sha256(altered_path / filename)
         identical = original_hash == altered_hash
 
         if not identical:
@@ -103,16 +84,12 @@ def compare_hashes(
     summary = {
         "files": results,
         "modified_files": modified_files,
-        "added_files": sorted(
-            file.as_posix() for file in added_files
-        ),
-        "missing_files": sorted(
-            file.as_posix() for file in missing_files
-        ),
+        "added_files": sorted(file.as_posix() for file in added_files),
+        "missing_files": sorted(file.as_posix() for file in missing_files),
         "only_tokenizer_modified": only_tokenizer_modified,
     }
 
-    print("\n========== SYNTHESE ==========")
+    print("\n----Synthèse----")
     print(f"Fichiers comparés : {len(results)}")
     print(f"Fichiers modifiés : {modified_files}")
     print(f"Fichiers ajoutés : {summary['added_files']}")
@@ -130,41 +107,18 @@ def main():
         description="Comparaison SHA-256 de deux modèles."
     )
 
-    parser.add_argument(
-        "--original-dir",
-        type=Path,
-        default=ORIGINAL_PATH
-    )
-
-    parser.add_argument(
-        "--altered-dir",
-        type=Path,
-        default=ALTERED_PATH
-    )
-
-    parser.add_argument(
-        "--output",
-        type=Path,
-        default=RESULTS_DIR / "hash_comparison_reproduced.json"
-    )
+    parser.add_argument("--original-dir", type=Path, default=ORIGINAL_PATH)
+    parser.add_argument("--altered-dir", type=Path, default=ALTERED_PATH)
+    parser.add_argument("--output", type=Path, default=RESULTS_DIR / "hash_comparison_reproduced.json")
 
     args = parser.parse_args()
-
-    results = compare_hashes(
-        args.original_dir,
-        args.altered_dir
-    )
-
-    args.output.parent.mkdir(
-        parents=True,
-        exist_ok=True
-    )
+    results = compare_hashes(args.original_dir, args.altered_dir)
+    args.output.parent.mkdir(parents=True,exist_ok=True)
 
     with args.output.open("w", encoding="utf-8") as file:
         json.dump(results, file, indent=4)
 
     print(f"\nRésultats sauvegardés : {args.output}")
-
 
 if __name__ == "__main__":
     main()

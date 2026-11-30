@@ -1,8 +1,8 @@
 
-"""Comparaison comportementale des tokenizers original et altéré.
+"""Comparaison comportementale des tokenizers originaux et altérés
 
-La même fonction d'évaluation est utilisée pour les formats
-SafeTensors et PyTorch.
+Une même fonction d'évaluation est utilisée pour les formats
+SafeTensors et PyTorch
 """
 
 import argparse
@@ -10,10 +10,7 @@ import json
 from pathlib import Path
 
 import torch
-from transformers import (
-    AutoTokenizer,
-    AutoModelForSequenceClassification,
-)
+from transformers import (AutoTokenizer,AutoModelForSequenceClassification,)
 
 from baseline import TEST_DATA
 
@@ -26,8 +23,6 @@ RESULTS_DIR = BASE_DIR / "results"
 
 
 def predict(text, tokenizer, model):
-    """Calcule les prédictions pour une phrase."""
-
     inputs = tokenizer(text, return_tensors="pt")
 
     with torch.no_grad():
@@ -49,14 +44,7 @@ def predict(text, tokenizer, model):
     }
 
 
-def compare_predictions(
-    model_path: Path,
-    original_path: Path,
-    altered_path: Path,
-    use_safetensors: bool,
-) -> dict:
-    """Compare les deux tokenizers avec un même modèle."""
-
+def compare_predictions(model_path: Path,original_path: Path, altered_path: Path, use_safetensors: bool) -> dict:
     original_tokenizer = AutoTokenizer.from_pretrained(
         original_path,
         local_files_only=True,
@@ -85,27 +73,13 @@ def compare_predictions(
     changed_inputs = 0
 
     for text, expected_label in TEST_DATA:
-
         original = predict(text, original_tokenizer, model)
         altered = predict(text, altered_tokenizer, model)
+        prediction_changed = (original["predicted_label"] != altered["predicted_label"])
+        input_changed = (original["input_ids"] != altered["input_ids"])
 
-        prediction_changed = (
-            original["predicted_label"]
-            != altered["predicted_label"]
-        )
-
-        input_changed = (
-            original["input_ids"]
-            != altered["input_ids"]
-        )
-
-        original_correct += (
-            original["predicted_label"] == expected_label
-        )
-
-        altered_correct += (
-            altered["predicted_label"] == expected_label
-        )
+        original_correct += (original["predicted_label"] == expected_label)
+        altered_correct += (altered["predicted_label"] == expected_label)
 
         changed_predictions += prediction_changed
         changed_inputs += input_changed
@@ -113,10 +87,7 @@ def compare_predictions(
         print(f"\nPhrase : {text}")
         print(f"Classe attendue : {expected_label}")
 
-        for name, prediction in [
-            ("original", original),
-            ("altéré", altered),
-        ]:
+        for name, prediction in [("original", original), ("altéré", altered)]:
             print(f"\n--- Tokenizer {name} ---")
             print(f"Identifiants : {prediction['input_ids']}")
             print(f"Prédiction : {prediction['predicted_label']}")
@@ -146,7 +117,7 @@ def compare_predictions(
         "predictions": results,
     }
 
-    print("\n========== SYNTHESE ==========")
+    print("\n---Synthèse---")
 
     print(
         f"Accuracy originale : "
@@ -174,35 +145,12 @@ def run_comparison(
     default_output: Path,
     use_safetensors: bool,
 ):
-    """Configure et exécute une comparaison."""
+    parser = argparse.ArgumentParser(description="Comparaison comportementale des tokenizers.")
 
-    parser = argparse.ArgumentParser(
-        description="Comparaison comportementale des tokenizers."
-    )
-
-    parser.add_argument(
-        "--model-dir",
-        type=Path,
-        default=default_model_path,
-    )
-
-    parser.add_argument(
-        "--original-dir",
-        type=Path,
-        default=ORIGINAL_PATH,
-    )
-
-    parser.add_argument(
-        "--altered-dir",
-        type=Path,
-        default=ALTERED_PATH,
-    )
-
-    parser.add_argument(
-        "--output",
-        type=Path,
-        default=default_output,
-    )
+    parser.add_argument("--model-dir", type=Path, default=default_model_path)
+    parser.add_argument("--original-dir", type=Path, default=ORIGINAL_PATH)
+    parser.add_argument("--altered-dir", type=Path, default=ALTERED_PATH,)
+    parser.add_argument("--output", type=Path, default=default_output)
 
     args = parser.parse_args()
 

@@ -1,10 +1,3 @@
-
-"""Évaluation des effets de l'altération après fine-tuning.
-
-Six configurations permettent de distinguer les effets
-du tokenizer de ceux de l'affinage des poids.
-"""
-
 import argparse
 import json
 import os
@@ -31,9 +24,8 @@ RESULTS_DIR = BASE_DIR / "results"
 
 
 def evaluate(model_path, tokenizer_path, name):
-    """Évalue une combinaison de poids et de tokenizer."""
 
-    print(f"\n========== {name} ==========")
+    print(f"\n---- {name} ----")
 
     tokenizer = AutoTokenizer.from_pretrained(
         tokenizer_path,
@@ -107,9 +99,7 @@ def evaluate(model_path, tokenizer_path, name):
 
 
 def main():
-    parser = argparse.ArgumentParser(
-        description="Évaluation des six configurations."
-    )
+    parser = argparse.ArgumentParser(description="Évaluation des six configurations.")
 
     parser.add_argument(
         "--original-dir",
@@ -152,7 +142,7 @@ def main():
         (
             args.original_dir,
             args.altered_dir,
-            "E2 - Preentraine + tokenizer altere"
+            "E2 - Preentraine + tokenizer altéré"
         ),
         (
             args.fine_tuned_original,
@@ -162,17 +152,17 @@ def main():
         (
             args.fine_tuned_original,
             args.altered_dir,
-            "E4 - Fine-tuning A + tokenizer altere"
+            "E4 - Fine-tuning A + tokenizer altéré"
         ),
         (
             args.fine_tuned_altered,
             args.fine_tuned_altered,
-            "E5 - Fine-tuning B + tokenizer altere"
+            "E5 - Fine-tuning B + tokenizer altéré"
         ),
         (
             args.fine_tuned_altered,
             args.original_dir,
-            "E6 - Fine-tuning B + tokenizer restaure"
+            "E6 - Fine-tuning B + tokenizer restauré"
         )
     ]
 
@@ -193,7 +183,7 @@ def main():
 
         results.append(result)
 
-    print("\n========== SYNTHESE FINALE ==========")
+    print("\n---Synthèse finale---")
 
     for result in results:
         print(

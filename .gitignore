@@ -28,7 +28,7 @@ __pycache__/
 *.pfx
 
 # Clé publique nécessaire à la vérification OMS
-!/experimentation_tokenizer/keys/public.pem
+!/Partie-11_1/experimentation_tokenizer/keys/public.pem
 
 # Modèles issus du fine-tuning
 fine_tuned_original/

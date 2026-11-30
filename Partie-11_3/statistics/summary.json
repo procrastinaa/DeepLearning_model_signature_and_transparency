@@ -1,0 +1,123 @@
+{
+  "sample_sha256": "0d899534798a2ffb0f8b78cd4d752c2e659df75b9567903d99fa953f4a43e1cb",
+  "scan_sha256": "0014fae442d461ca8e5a0c65192be6659dcdebd1b0b00cb5422d05f44748f33f",
+  "frame_revision": "5a7424d849a75c0611274516c161a009aba505b8",
+  "sample_size": 1500,
+  "frame_size": 3279341,
+  "seed": 42,
+  "started_at": "2026-11-29T17:08:25.605898+00:00",
+  "finished_at": "2026-11-29T18:04:05.902021+00:00",
+  "categories": {
+    "model_only": 0,
+    "commit_only": 1268,
+    "both": 0,
+    "none_detected": 202,
+    "indeterminate": 30
+  },
+  "mechanisms": [
+    {
+      "mechanism": "model_signature",
+      "present": 0,
+      "not_detected": 1500,
+      "unknown": 0,
+      "total": 1500,
+      "known": 1500,
+      "observed_fraction": 0.0,
+      "fraction_known": 0.0,
+      "sample_missing_bounds": [
+        0.0,
+        0.0
+      ],
+      "wilson95_known": [
+        0.0,
+        0.002554430720181488
+      ],
+      "zero_detection_upper95": 0.0019951618622789935
+    },
+    {
+      "mechanism": "commit_signature",
+      "present": 1268,
+      "not_detected": 202,
+      "unknown": 30,
+      "total": 1500,
+      "known": 1470,
+      "observed_fraction": 0.8453333333333334,
+      "fraction_known": 0.8625850340136054,
+      "sample_missing_bounds": [
+        0.8453333333333334,
+        0.8653333333333333
+      ],
+      "wilson95_known": [
+        0.8440377597477274,
+        0.8792422060994595
+      ],
+      "zero_detection_upper95": null
+    },
+    {
+      "mechanism": "gpg_signature",
+      "present": 1268,
+      "not_detected": 202,
+      "unknown": 30,
+      "total": 1500,
+      "known": 1470,
+      "observed_fraction": 0.8453333333333334,
+      "fraction_known": 0.8625850340136054,
+      "sample_missing_bounds": [
+        0.8453333333333334,
+        0.8653333333333333
+      ],
+      "wilson95_known": [
+        0.8440377597477274,
+        0.8792422060994595
+      ],
+      "zero_detection_upper95": null
+    }
+  ],
+  "totals": {
+    "file_count": 29874,
+    "commit_count": 39534,
+    "signed_commit_count": 38352,
+    "gpg_commit_count": 38352
+  },
+  "history_coverage": {
+    "all_signed": 1225,
+    "partially_signed": 43,
+    "none_signed": 202
+  },
+  "signed_head": 1243,
+  "signature_types": {
+    "openpgp": 38352
+  },
+  "candidate_files": 0,
+  "errors": {
+    "timeout": 18,
+    "authentication": 12
+  },
+  "gated_status": {
+    "False": 1470,
+    "manual": 18,
+    "auto": 12
+  },
+  "gated_by_git_status": [
+    {
+      "gated": "False",
+      "git_status": "not_detected",
+      "count": 202
+    },
+    {
+      "gated": "False",
+      "git_status": "present",
+      "count": 1268
+    },
+    {
+      "gated": "auto",
+      "git_status": "unknown",
+      "count": 12
+    },
+    {
+      "gated": "manual",
+      "git_status": "unknown",
+      "count": 18
+    }
+  ]
+}

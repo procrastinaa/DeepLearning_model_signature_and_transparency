@@ -18,29 +18,19 @@ ORIGINAL_PATH = BASE_DIR / "original" / "model"
 PYTORCH_PATH = BASE_DIR / "pytorch" / "model"
 
 
-def convert_weights(
-    original_path: Path,
-    output_path: Path,
-):
-    """Exporte la configuration et les poids au format PyTorch."""
+def convert_weights(original_path: Path, output_path: Path):
 
     original_path = original_path.resolve()
     output_path = output_path.resolve()
 
     if not original_path.is_dir():
-        raise FileNotFoundError(
-            f"Modèle original introuvable : {original_path}"
-        )
+        raise FileNotFoundError(f"Modèle original introuvable : {original_path}")
 
     if output_path.exists():
-        raise FileExistsError(
-            f"Le dossier existe déjà : {output_path}"
-        )
+        raise FileExistsError(f"Le dossier existe déjà : {output_path}")
 
     if original_path in output_path.parents:
-        raise ValueError(
-            "La destination ne doit pas se trouver dans le modèle original."
-        )
+        raise ValueError("La destination ne doit pas se trouver dans le modèle original")
 
     model = AutoModelForSequenceClassification.from_pretrained(
         original_path,
@@ -62,29 +52,13 @@ def convert_weights(
 
 
 def main():
-    parser = argparse.ArgumentParser(
-        description="Conversion SafeTensors vers PyTorch."
-    )
-
-    parser.add_argument(
-        "--original-dir",
-        type=Path,
-        default=ORIGINAL_PATH,
-    )
-
-    parser.add_argument(
-        "--output-dir",
-        type=Path,
-        default=PYTORCH_PATH,
-    )
+    parser = argparse.ArgumentParser(description="Conversion SafeTensors vers PyTorch.")
+    parser.add_argument("--original-dir", type=Path, default=ORIGINAL_PATH)
+    parser.add_argument("--output-dir", type=Path, default=PYTORCH_PATH,)
 
     args = parser.parse_args()
 
-    convert_weights(
-        args.original_dir,
-        args.output_dir,
-    )
-
+    convert_weights(args.original_dir, args.output_dir)
 
 if __name__ == "__main__":
     main()

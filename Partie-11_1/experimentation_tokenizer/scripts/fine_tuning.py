@@ -1,7 +1,6 @@
-"""Affinage comparatif du modèle avec deux tokenizers.
+"""Finetuning comparatif du modèle avec 2 tokenizers
 
-Les deux entraînements utilisent les mêmes poids initiaux,
-les mêmes données et les mêmes hyperparamètres.
+Les 2 entraînements utilisent les mêmes poids initiaux, données et hyperparamètres
 """
 
 import argparse
@@ -53,11 +52,10 @@ training_data = [
 ]
 
 def fine_tune(model_path, tokenizer_path, output_path, name):
-    """Entraîne une copie indépendante du modèle initial."""
 
     torch.manual_seed(SEED)
 
-    print(f"\n========== {name} ==========")
+    print(f"\n---- {name} ----")
 
     tokenizer = AutoTokenizer.from_pretrained(
         tokenizer_path,
@@ -193,7 +191,6 @@ def main():
                 "La destination ne doit pas être dans un modèle source."
             )
 
-    # Refuse d'écraser un dossier existant.
     output_root.mkdir(parents=True, exist_ok=False)
 
     original_results = fine_tune(
@@ -225,7 +222,7 @@ def main():
     with output_file.open("w", encoding="utf-8") as file:
         json.dump(results, file, indent=4)
 
-    print("\n========== FINE-TUNING TERMINE ==========")
+    print("\n---- Fine tuning terminé ----")
     print(f"Résultats sauvegardés : {output_file}")
 
 

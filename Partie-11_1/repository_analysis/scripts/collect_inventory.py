@@ -1,7 +1,7 @@
 """Recollecte les inventaires HF aux revisions de l'experience 11.1.
 
-Compare aussi les bundles OMS locaux aux fichiers distants a ces revisions.
-Ce controle de provenance n'est pas une verification cryptographique OMS.
+Compare aussi les bundles OMS locaux aux fichiers distants a ces revisions
+Ce controle de provenance n'est pas une verification cryptographique OMS
 """
 import argparse
 import hashlib
@@ -16,7 +16,6 @@ RESULTS_DIR = BASE_DIR / "results"
 
 
 def collect_inventory():
-    """Collecte uniquement les chemins et effectifs des perimetres retenus."""
     repositories = []
     provenance = []
     for repo in REPOSITORIES:
@@ -36,8 +35,6 @@ def collect_inventory():
         print(f"{name} : {len(primary)} fichiers principaux"
               + (f" ; {len(root)} fichiers racine" if prefix else ""))
 
-        # Le nom distant est model.sig pour les trois depots ; les noms
-        # locaux model_2.sig et model_3.sig evitent les collisions.
         remote_name = prefix + "model.sig"
         local_path = Path(repo["signature"])
         local_bytes = local_path.read_bytes()
@@ -60,7 +57,6 @@ def collect_inventory():
 
 
 def inventory_differences(reference, collected):
-    """Compare les ensembles de chemins, indépendamment de la date et de l'ordre."""
     def scopes(raw):
         result = {}
         for repo in raw["repositories"]:
@@ -84,7 +80,7 @@ def main():
     parser.add_argument("--output", type=Path, default=RESULTS_DIR / "inventory_reproduced.json")
     parser.add_argument("--provenance", type=Path, default=RESULTS_DIR / "signature_provenance.json")
     args = parser.parse_args()
-    # Les observations historiques ne sont jamais remplacees.
+
     paths = [p.resolve() for p in (args.reference, args.output, args.provenance)]
     if len(set(paths)) != 3:
         parser.error("Les trois chemins doivent etre distincts.")
