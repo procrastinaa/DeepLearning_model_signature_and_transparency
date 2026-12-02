@@ -1,3 +1,3 @@
 variant,verification_result,reported_detail,evidence_source
-original,success,,User confirmation in conversation (exact terminal output unavailable)
-altered,failure,Signature mismatch: Hash mismatch for 'tokenizer.json',Terminal output supplied in conversation (short excerpt)
+original,success,,Vérification locale OMS (sortie complète non archivée)
+altered,failure,Signature mismatch: Hash mismatch for 'tokenizer.json',Extrait de la sortie de vérification locale OMS

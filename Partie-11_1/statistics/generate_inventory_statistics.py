@@ -1,4 +1,4 @@
-"""Transforme l'inventaire brut Hugging Face en CSV et graphique descriptifs."""
+"""Transforme l'inventaire brut Hugging Face en CSV et graphique descriptifs"""
 import argparse
 import csv
 import json

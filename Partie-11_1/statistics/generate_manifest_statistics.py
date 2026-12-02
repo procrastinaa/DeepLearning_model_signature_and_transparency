@@ -1,5 +1,5 @@
 """Croise l'inventaire du bloc 1, les bundles OMS et les empreintes observées.
-Aucune requête réseau ni validation cryptographique du bundle.
+Aucune requête réseau ni validation cryptographique du bundle
 """
 import argparse
 import base64
@@ -92,8 +92,7 @@ def main():
         a = set(by_path)
         resources, ignores, bundle_hash = read_manifest(args.signatures / filename)
         b = set(resources)
-        # Comparaison par égalité exacte des chemins, comme dans le script initial.
-        # Ce n'est pas une implémentation générale de la sémantique OMS.
+        # Comparaison par égalité exacte des chemins, comme dans le script initial
         i = a & ignores
         expected_exclusions = (a-b) & i
         unexpected = (a-b)-i

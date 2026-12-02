@@ -1,5 +1,5 @@
-"""Compare saved SafeTensors and PyTorch inference results; no model loading.
-Run from the project root: python statistics/generate_format_statistics.py
+"""
+Compare les résultats d'inférences Safetensors et pytorch 
 """
 import csv
 import json

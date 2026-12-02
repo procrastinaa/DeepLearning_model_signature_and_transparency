@@ -1,7 +1,3 @@
-"""Recalculate behavioral statistics from the two saved inference JSON files.
-Run from the project root: python statistics/generate_behavioral_statistics.py
-No model loading or new inference. Requires matplotlib for the PNG.
-"""
 import argparse
 import csv
 import json

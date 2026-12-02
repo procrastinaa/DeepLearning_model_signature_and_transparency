@@ -25,7 +25,6 @@ RESULTS = ROOT / "Partie-11_2" / "results"
 REKOR_URL = 'https://rekor.sigstore.dev'
 # Clé Rekor v1, publiée indépendamment des preuves dans le dépôt Sigstore :
 # https://github.com/sigstore/root-signing/blob/main/targets/trusted_root.json
-# Ancre de confiance épinglée pour cette expérience, sans validation TUF.
 KEY_B64 = ('MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE2G2Y+2tabdTV5BcGiBIx0a9fAFwrk'
            'BbmLSGtks4L3qX6yYY0zufBnhC8Ur/iy55GhWP/9A/bY2LhC30M9+RYtw==')
 LOG_ID_B64 = 'wNI9atQGlz+VWfO6LRygH4QUfY/8W4RFwiT5i5WRgB0='
@@ -45,7 +44,6 @@ def sha256(data):
 
 
 def leaf_hash(body):
-    #Distingue le domaine des feuilles de celui des nœuds internes
     return sha256(b'\x00' + body)
 
 
@@ -67,7 +65,6 @@ def inclusion_root(leaf, index, size, path):
         if fn & 1 or fn == sn:
             side = 'left'
             root = node_hash(sibling, root)
-            # Arbre non parfait : remonter les niveaux sans frère.
             while fn != 0 and not (fn & 1):
                 fn >>= 1
                 sn >>= 1
@@ -125,7 +122,7 @@ def consistency_roots(first, second, first_root, path):
 
 
 def verify_checkpoint(envelope, size, expected_root, key_der):
-    #Vérifie une note signée Rekor v1, y compris son LF terminal
+    #Vérifie une note signée Rekor v1
     note, separator, signatures = envelope.partition('\n\n')
     
     require(bool(separator), 'Séparateur de note signée absent')
@@ -163,7 +160,7 @@ def verify_checkpoint(envelope, size, expected_root, key_der):
 
 
 def check_bundle(bundle_path, name):
-    #Utilise les octets canoniques inclus dans le bundle OMS
+    #Utilise les octets canoniques inclu dans le bundle OMS
     bundle_bytes = bundle_path.read_bytes()
     bundle = json.loads(bundle_bytes)
     entries = bundle['verificationMaterial']['tlogEntries']

@@ -1,7 +1,6 @@
-"""Recollecte les inventaires HF aux revisions de l'experience 11.1.
+"""Recollecte les inventaires HF aux revisions de l'experience 11.1
 
 Compare aussi les bundles OMS locaux aux fichiers distants a ces revisions
-Ce controle de provenance n'est pas une verification cryptographique OMS
 """
 import argparse
 import hashlib

@@ -1,6 +1,6 @@
-"""Generate descriptive statistics from saved fine-tuning results (no training).
-Run: python statistics/generate_fine_tuning_statistics.py
-Dependencies: Python 3, matplotlib. Optional --results and --output paths.
+"""
+Génération de statistiques depuis les résultats du fine-tuning
+Dépendences: Python 3, matplotlib. Optional --results and --output paths
 """
 import argparse
 import csv
